@@ -29,9 +29,6 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
 
-    <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
     <style>
       :root {
         /* Modern Color Palette */
@@ -108,19 +105,6 @@
         transition:
           background 0.3s ease,
           color 0.3s ease;
-      }
-
-      /* ========================================
-           PARTICLES BACKGROUND
-        ======================================== */
-      #particles-js {
-        position: fixed;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        z-index: 0;
-        opacity: 0.6;
       }
 
       .content-wrapper {
@@ -250,259 +234,56 @@
       }
 
       /* ========================================
-           HERO SECTION - Modern Animation
+           HERO SECTION
         ======================================== */
       .hero {
-        min-height: 100vh;
+        min-height: 75vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 120px 40px 60px;
-        position: relative;
-        overflow: hidden;
+        padding: 120px 40px 64px;
+        background:
+          radial-gradient(
+            ellipse at 50% 25%,
+            rgba(99, 102, 241, 0.18),
+            transparent 65%
+          ),
+          radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0)
+            0 0 / 24px 24px;
       }
 
       .hero-content {
-        max-width: 1000px;
+        max-width: 760px;
         text-align: center;
-        position: relative;
-        z-index: 2;
-      }
-
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 24px;
-        background: var(--bg-glass);
-        border: 1px solid var(--border);
-        border-radius: 50px;
-        backdrop-filter: blur(10px);
-        margin-bottom: 30px;
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--text-secondary);
-        animation: fadeInDown 0.8s ease;
-      }
-
-      .hero-badge i {
-        color: var(--success);
-        animation: pulse 2s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.5;
-        }
       }
 
       .hero-greeting {
-        font-size: 20px;
-        color: var(--primary);
+        color: var(--text-secondary);
+        font-size: clamp(16px, 2vw, 20px);
         font-weight: 600;
-        margin-bottom: 20px;
-        animation: fadeInDown 0.8s ease 0.2s backwards;
+        margin-bottom: 12px;
         font-family: var(--font-mono);
       }
 
       .hero-title {
-        font-size: clamp(48px, 8vw, 80px);
+        font-size: clamp(36px, 7vw, 64px);
         font-weight: 700;
         line-height: 1.1;
-        margin-bottom: 24px;
-        animation: fadeInDown 0.8s ease 0.4s backwards;
-      }
-
-      .hero-title .gradient-text {
-        background: var(--gradient-primary);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        margin-bottom: 16px;
       }
 
       .hero-subtitle {
-        font-size: clamp(18px, 3vw, 24px);
+        font-size: clamp(17px, 2.5vw, 22px);
         color: var(--text-secondary);
-        margin-bottom: 40px;
-        max-width: 700px;
-        margin-left: auto;
-        margin-right: auto;
-        animation: fadeInDown 0.8s ease 0.6s backwards;
-      }
-
-      /* Typing Animation */
-      .typed-text {
-        color: var(--primary-light);
-        font-family: var(--font-mono);
-      }
-
-      .typed-cursor {
-        animation: blink 1s infinite;
-      }
-
-      @keyframes blink {
-        0%,
-        50% {
-          opacity: 1;
-        }
-        51%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      /* Tech Stack Icons */
-      .tech-stack {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        margin-bottom: 40px;
-        animation: fadeInUp 0.8s ease 0.8s backwards;
-      }
-
-      .tech-icon {
-        width: 60px;
-        height: 60px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--bg-glass);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        backdrop-filter: blur(10px);
-        transition: all 0.3s ease;
-        font-size: 28px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .tech-icon::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: var(--gradient-primary);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-
-      .tech-icon:hover {
-        transform: translateY(-10px) rotate(5deg);
-        box-shadow: 0 10px 30px var(--glow);
-        border-color: var(--primary);
-      }
-
-      .tech-icon:hover::before {
-        opacity: 0.1;
-      }
-
-      .tech-icon i {
-        position: relative;
-        z-index: 1;
-      }
-
-      .tech-icon.java {
-        color: #007396;
-      }
-      .tech-icon.angular {
-        color: #dd0031;
-      }
-      .tech-icon.spring {
-        color: #6db33f;
-      }
-      .tech-icon.typescript {
-        color: #3178c6;
-      }
-      .tech-icon.azure {
-        color: #0078d4;
-      }
-      .tech-icon.docker {
-        color: #2496ed;
+        max-width: 540px;
+        margin: 0 auto 28px;
       }
 
       .hero-cta {
         display: flex;
-        gap: 20px;
+        gap: 12px;
         justify-content: center;
         flex-wrap: wrap;
-        animation: fadeInUp 0.8s ease 1s backwards;
-      }
-
-      @keyframes fadeInDown {
-        from {
-          opacity: 0;
-          transform: translateY(-30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      /* Floating Animation */
-      .floating-shapes {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        overflow: hidden;
-        z-index: 0;
-      }
-
-      .shape {
-        position: absolute;
-        opacity: 0.1;
-        animation: float 20s infinite ease-in-out;
-      }
-
-      .shape:nth-child(1) {
-        top: 10%;
-        left: 10%;
-        animation-delay: 0s;
-      }
-
-      .shape:nth-child(2) {
-        top: 60%;
-        right: 10%;
-        animation-delay: 3s;
-      }
-
-      .shape:nth-child(3) {
-        bottom: 10%;
-        left: 50%;
-        animation-delay: 6s;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0deg);
-        }
-        25% {
-          transform: translateY(-30px) rotate(90deg);
-        }
-        50% {
-          transform: translateY(-60px) rotate(180deg);
-        }
-        75% {
-          transform: translateY(-30px) rotate(270deg);
-        }
       }
 
       /* ========================================
@@ -1227,16 +1008,6 @@
           padding: 100px 24px 60px;
         }
 
-        .tech-stack {
-          gap: 12px;
-        }
-
-        .tech-icon {
-          width: 50px;
-          height: 50px;
-          font-size: 24px;
-        }
-
         .section {
           padding: 80px 24px;
         }
@@ -1350,8 +1121,6 @@
       </div>
     </div>
 
-    <!-- Particles Background -->
-    <div id="particles-js"></div>
 
     <!-- Scroll Progress -->
     <div class="scroll-progress" id="scrollProgress"></div>
@@ -1392,65 +1161,17 @@
 
       <!-- Hero Section -->
       <section class="hero" id="hero">
-        <div class="floating-shapes">
-          <i
-            class="fas fa-code shape"
-            style="font-size: 100px; color: var(--primary)"
-          ></i>
-          <i
-            class="fas fa-laptop-code shape"
-            style="font-size: 100px; color: var(--secondary)"
-          ></i>
-          <i
-            class="fas fa-server shape"
-            style="font-size: 100px; color: var(--accent)"
-          ></i>
-        </div>
-
         <div class="hero-content">
-          <div class="hero-badge">
-            <i class="fas fa-circle"></i>
-            <span>Available</span>
-          </div>
-
-          <p class="hero-greeting">Hello, I'm Dipanshu Dhole</p>
-
-          <h1 class="hero-title">
-            <span class="gradient-text">Full-Stack Developer</span><br />
-            Building Digital Excellence
-          </h1>
-
+          <p class="hero-greeting">Hi, I’m Dipanshu Dhole</p>
+          <h1 class="hero-title">Full-stack Java developer</h1>
           <p class="hero-subtitle">
-            I specialize in
-            <span class="typed-text" id="typedText"></span
-            ><span class="typed-cursor">|</span>
+            I build enterprise web applications with Angular and Spring Boot.
           </p>
-
-          <div class="tech-stack">
-            <div class="tech-icon java" title="Java">
-              <i class="fab fa-java"></i>
-            </div>
-            <div class="tech-icon angular" title="Angular">
-              <i class="fab fa-angular"></i>
-            </div>
-            <div class="tech-icon spring" title="Spring Boot">
-              <i class="fas fa-leaf"></i>
-            </div>
-            <div class="tech-icon typescript" title="TypeScript">
-              <i class="fas fa-code"></i>
-            </div>
-            <div class="tech-icon azure" title="Azure">
-              <i class="fab fa-microsoft"></i>
-            </div>
-            <div class="tech-icon docker" title="Docker">
-              <i class="fab fa-docker"></i>
-            </div>
-          </div>
 
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary">
               <i class="fas fa-rocket"></i>
-              View My Work
+              View Projects
             </a>
             <a href="#contact" class="btn btn-secondary">
               <i class="fas fa-envelope"></i>
@@ -1713,52 +1434,6 @@
 
           <div class="projects-grid">
             <div class="project-card reveal">
-              <div class="project-image">
-                <i class="fa-solid fa-book-open"></i>
-              </div>
-              <div class="project-content">
-                <div class="project-header">
-                  <h3 class="project-title">QuickNote WebApp</h3>
-                  <!-- <span class="project-status">Live</span> -->
-                </div>
-                <p class="project-description">
-                  This is a simple web application that allows users to add,
-                  view, and delete notes. It is built using the Hibernate
-                  framework, Servlets, JSP, and Bootstrap for a responsive user
-                  interface.
-                </p>
-                <div class="project-tech">
-                  <span class="tech-badge">
-                    <i class="fa-solid fa-database"></i> Hibernate
-                  </span>
-
-                  <span class="tech-badge">
-                    <i class="fab fa-java"></i>
-                    Java
-                  </span>
-                  <span class="tech-badge">
-                    <i class="fa-brands fa-css3"></i>
-                    CSS
-                  </span>
-                </div>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/dipanshu003/QuickNote-WebApp"
-                    class="project-link"
-                    target="_blank"
-                  >
-                    <i class="fab fa-github"></i>
-                    Code
-                  </a>
-                  <!-- <a href="#" class="project-link">
-                    <i class="fas fa-external-link-alt"></i>
-                    Live Demo
-                  </a> -->
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card reveal">
               <div
                 class="project-image"
                 style="background: var(--gradient-secondary)"
@@ -1808,6 +1483,52 @@
                     <i class="fas fa-external-link-alt"></i>
                     Live Demo
                   </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card reveal">
+              <div class="project-image">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div class="project-content">
+                <div class="project-header">
+                  <h3 class="project-title">QuickNote WebApp</h3>
+                  <!-- <span class="project-status">Live</span> -->
+                </div>
+                <p class="project-description">
+                  This is a simple web application that allows users to add,
+                  view, and delete notes. It is built using the Hibernate
+                  framework, Servlets, JSP, and Bootstrap for a responsive user
+                  interface.
+                </p>
+                <div class="project-tech">
+                  <span class="tech-badge">
+                    <i class="fa-solid fa-database"></i> Hibernate
+                  </span>
+
+                  <span class="tech-badge">
+                    <i class="fab fa-java"></i>
+                    Java
+                  </span>
+                  <span class="tech-badge">
+                    <i class="fa-brands fa-css3"></i>
+                    CSS
+                  </span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/dipanshu003/QuickNote-WebApp"
+                    class="project-link"
+                    target="_blank"
+                  >
+                    <i class="fab fa-github"></i>
+                    Code
+                  </a>
+                  <!-- <a href="#" class="project-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    Live Demo
+                  </a> -->
                 </div>
               </div>
             </div>
@@ -2023,7 +1744,7 @@
               <p class="contact-text">Check my repos</p>
             </a>
 
-            <a href="tel:+1234567890" class="contact-card reveal">
+            <a href="tel:+916264758650" class="contact-card reveal">
               <div class="contact-icon">
                 <i class="fas fa-phone"></i>
               </div>
@@ -2074,52 +1795,6 @@
         setTimeout(() => {
           document.getElementById("loader").classList.add("hidden");
         }, 1000);
-
-        // Initialize particles
-        if (window.particlesJS) {
-          particlesJS("particles-js", {
-            particles: {
-              number: { value: 80, density: { enable: true, value_area: 800 } },
-              color: { value: "#6366f1" },
-              shape: { type: "circle" },
-              opacity: {
-                value: 0.5,
-                random: false,
-                anim: { enable: false },
-              },
-              size: {
-                value: 3,
-                random: true,
-                anim: { enable: false },
-              },
-              line_linked: {
-                enable: true,
-                distance: 150,
-                color: "#6366f1",
-                opacity: 0.4,
-                width: 1,
-              },
-              move: {
-                enable: true,
-                speed: 2,
-                direction: "none",
-                random: false,
-                straight: false,
-                out_mode: "out",
-                bounce: false,
-              },
-            },
-            interactivity: {
-              detect_on: "canvas",
-              events: {
-                onhover: { enable: true, mode: "repulse" },
-                onclick: { enable: true, mode: "push" },
-                resize: true,
-              },
-            },
-            retina_detect: true,
-          });
-        }
       });
 
       // ========================================
@@ -2205,47 +1880,6 @@
           mobileMenuBtn.querySelector("i").className = "fas fa-bars";
         });
       });
-
-      // ========================================
-      // TYPING ANIMATION
-      // ========================================
-      const typedText = document.getElementById("typedText");
-      const phrases = [
-        "Angular & Spring Boot",
-        "Enterprise Applications",
-        "Cloud Solutions",
-        "Microservices Architecture",
-      ];
-      let phraseIndex = 0;
-      let charIndex = 0;
-      let isDeleting = false;
-
-      function type() {
-        const currentPhrase = phrases[phraseIndex];
-
-        if (isDeleting) {
-          typedText.textContent = currentPhrase.substring(0, charIndex - 1);
-          charIndex--;
-        } else {
-          typedText.textContent = currentPhrase.substring(0, charIndex + 1);
-          charIndex++;
-        }
-
-        let typeSpeed = isDeleting ? 50 : 100;
-
-        if (!isDeleting && charIndex === currentPhrase.length) {
-          typeSpeed = 2000;
-          isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-          isDeleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
-          typeSpeed = 500;
-        }
-
-        setTimeout(type, typeSpeed);
-      }
-
-      setTimeout(type, 1000);
 
       // ========================================
       // SCROLL PROGRESS
